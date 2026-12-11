@@ -459,7 +459,7 @@ a { color: inherit; }
   margin: 20px 0;
 }
 
-.callout strong {
+.callout > strong {
   display: block;
   margin-bottom: 4px;
   color: var(--teal-dark);
@@ -670,14 +670,21 @@ footer.site-footer {
   .featured-post,
   .article-grid,
   .related-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .article-aside { position: static; }
 }
 
 @media (max-width: 760px) {
   .nav-links { display: none; }
-  .posts-grid { grid-template-columns: 1fr; }
+  .posts-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.featured-post > *,
+.post-card > *,
+.article-body,
+.article-aside {
+  min-width: 0;
 }
 
 @media (max-width: 560px) {
