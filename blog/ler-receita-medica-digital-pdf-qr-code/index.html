@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como ler receita médica digital em PDF ou QR Code para comparar preços | Blog Comprimi</title>
+  <meta name="description" content="Veja como importar receitas digitais em PDF ou QR Code (Memed, CFM) com privacidade no navegador e evitar erros em gotas (mg/ml), frascos, ER/XR e combinados.">
+  <link rel="canonical" href="https://comprimi.com.br/blog/ler-receita-medica-digital-pdf-qr-code/">
+  <meta property="og:title" content="Como ler receita médica digital em PDF ou QR Code sem errar dosagem nem caixa">
+  <meta property="og:description" content="Entenda como funciona a leitura local de PDFs e QR Codes de receitas no Chrome e os cuidados com gotas, liberação prolongada e associações.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://comprimi.com.br/blog/ler-receita-medica-digital-pdf-qr-code/">
+  <meta property="og:site_name" content="Comprimi">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://i.ytimg.com/vi/O0qq_ytrVzY/maxresdefault.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/icon128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Como ler receita médica digital em PDF ou QR Code sem errar dosagem nem caixa",
+        "description": "Como importar receitas digitais do Memed ou CFM no navegador sem enviar o documento a terceiros e evitar erros de apresentação.",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "inLanguage": "pt-BR",
+        "mainEntityOfPage": "https://comprimi.com.br/blog/ler-receita-medica-digital-pdf-qr-code/",
+        "author": { "@type": "Organization", "name": "Comprimi" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Comprimi",
+          "logo": { "@type": "ImageObject", "url": "https://comprimi.com.br/assets/icon128.png" }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://comprimi.com.br/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://comprimi.com.br/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Receita médica digital PDF e QR Code", "item": "https://comprimi.com.br/blog/ler-receita-medica-digital-pdf-qr-code/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O PDF ou QR Code da minha receita é enviado para algum servidor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. A leitura do arquivo PDF e a decodificação do QR Code acontecem localmente no seu próprio navegador Chrome. Apenas o nome do medicamento e o CEP são consultados nas farmácias."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O que fazer quando a receita pede 120 comprimidos mas a maior caixa tem 60?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mantenha a embalagem em 60 unidades e ajuste a quantidade para 2 embalagens. Assim o comparador busca a apresentação comercial real nas farmácias e calcula o preço total pelos 120 comprimidos."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-shell">
+        <a class="brand" href="../../index.html">
+          <img src="../../assets/icon128.png" alt="Logo Comprimi">
+          <span>
+            <span class="brand-name">Comprimi</span>
+            <span class="brand-sub">Comparador Regional · SUS · PBM</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Navegação">
+          <a href="../../index.html#tutorial">Tutorial</a>
+          <a href="../../index.html#recursos">Recursos</a>
+          <a href="../../index.html#farmacias">Farmácias</a>
+          <a href="../../index.html#planos">Planos</a>
+          <a href="../" aria-current="page">Blog</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <header class="article-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Início</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Blog</a>
+        <span aria-hidden="true">/</span>
+        <span>Receita Digital PDF/QR</span>
+      </nav>
+      <div class="post-meta">
+        <span class="post-badge">Receita Digital</span>
+        <time datetime="2026-12-11">11 dez 2026</time>
+        <span>· 5 min de leitura</span>
+      </div>
+      <h1>Como ler receita médica digital em PDF ou QR Code sem errar dosagem nem caixa</h1>
+      <p class="article-lead">
+        Receitas digitais emitidas por plataformas como Memed e CFM facilitam a compra, mas digitar item por item nas farmácias costuma gerar trocas de embalagem, concentração ou forma farmacêutica.
+      </p>
+    </header>
+
+    <div class="article-grid">
+      <article class="article-body">
+        <h2 id="privacidade-local">1. Leitura local no navegador (sem subir sua receita)</h2>
+        <p>
+          Uma receita médica traz dados sensíveis (nome do paciente, prescritor, diagnóstico implícito e posologia). Por isso, o botão <strong>Receita QR/PDF</strong> do Comprimi processa o arquivo diretamente dentro do seu Chrome:
+        </p>
+        <ul>
+          <li><strong>Receitas em PDF:</strong> extrai o texto diretamente no navegador (inclusive streams comprimidos com <code>FlateDecode</code>).</li>
+          <li><strong>Imagens com QR Code:</strong> utiliza o leitor nativo <code>BarcodeDetector</code> do Chrome para identificar os dados da prescrição.</li>
+          <li><strong>Privacidade preservada:</strong> o documento completo não é enviado para servidores externos — apenas os termos de busca de cada item e o CEP seguem para as farmácias.</li>
+        </ul>
+
+        <h2 id="pontos-atencao">2. Quatro detalhes que mais causam erro na busca</h2>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Tipo de apresentação</th>
+                <th>Exemplo real</th>
+                <th>O que conferir antes de cotar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gotas e soluções orais</strong></td>
+                <td><code>Rivotril GOTAS 2,5mg/ml 20ml</code></td>
+                <td>Algumas farmácias anunciam como <code>2,5mg 20ml</code> sem escrever <code>/ml</code> ou usam <code>Solução Oral</code>; evite misturar com comprimidos.</td>
+              </tr>
+              <tr>
+                <td><strong>Liberação modificada</strong></td>
+                <td><code>Divalcon ER 500mg</code></td>
+                <td>Siglas como <code>ER</code>, <code>XR</code>, <code>CR</code> ou <code>LP</code> alteram o perfil de liberação e não devem ser trocadas por versão simples.</td>
+              </tr>
+              <tr>
+                <td><strong>Medicamentos combinados</strong></td>
+                <td><code>Losartana + HCTZ</code> ou <code>Diprospan</code></td>
+                <td>Garanta que os dois ativos e concentrações estejam na descrição do item para evitar retorno de fórmula simples.</td>
+              </tr>
+              <tr>
+                <td><strong>Quantidade acima da maior caixa</strong></td>
+                <td><code>Velija 60mg 120 cps</code></td>
+                <td>Quando a maior caixa comercial tem 60 unidades, defina <strong>Embalagem: 60</strong> e <strong>Qtd. embalagens: 2</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Aviso automático de embalagem máxima</strong>
+          <p>Para apresentações conhecidas com limite de fábrica (como caixas máximas de 60 cápsulas ou comprimidos em linhas como Velija e Divalcon ER), o Comprimi alerta antes da busca e orienta a ajustar o multiplicador de caixas para não falhar a cotação.</p>
+        </div>
+
+        <h2 id="revisao-antes-de-comparar">3. Como revisar a lista em 20 segundos</h2>
+        <ol>
+          <li>Importe o arquivo pelo botão <strong>Receita QR/PDF</strong> ou cadastre pelo botão <strong>+ Adicionar</strong>.</li>
+          <li>Confira os selos automáticos do SUS/REMUME caso algum item possa ser retirado gratuitamente.</li>
+          <li>Ajuste o número de caixas pelos botões <code>-</code> e <code>+</code> para fechar exatamente a quantidade prescrita no tratamento.</li>
+        </ol>
+
+        <h2 id="faq">Perguntas frequentes</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>O PDF ou QR Code da minha receita é enviado para algum servidor?</summary>
+            <p>Não. A leitura do arquivo PDF e a decodificação do QR Code acontecem localmente no seu próprio navegador Chrome. Apenas o nome do medicamento e o CEP são consultados nas farmácias.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O que fazer quando a receita pede 120 comprimidos mas a maior caixa tem 60?</summary>
+            <p>Mantenha a embalagem em 60 unidades e ajuste a quantidade para 2 embalagens. Assim o comparador busca a apresentação comercial real nas farmácias e calcula o preço total pelos 120 comprimidos.</p>
+          </details>
+        </div>
+      </article>
+
+      <aside class="article-aside">
+        <div class="aside-box">
+          <h3>Neste artigo</h3>
+          <ul class="toc-list">
+            <li><a href="#privacidade-local">1. Leitura local no navegador</a></li>
+            <li><a href="#pontos-atencao">2. Erros comuns na busca</a></li>
+            <li><a href="#revisao-antes-de-comparar">3. Revisão rápida antes de cotar</a></li>
+            <li><a href="#faq">Perguntas frequentes</a></li>
+          </ul>
+        </div>
+        <div class="aside-box aside-cta">
+          <h3>Importe sua receita no Chrome</h3>
+          <p>Leia PDF ou QR Code localmente e compare gotas, comprimidos e combinados em segundos.</p>
+          <a class="btn btn-teal" href="https://chromewebstore.google.com/detail/flaoodkmncdnjopciiahjjodpfodpelm" target="_blank" rel="noopener">Instalar Comprimi</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="related-section" aria-label="Artigos relacionados">
+      <h2>Continue lendo</h2>
+      <div class="related-grid">
+        <article class="post-card">
+          <div>
+            <span class="post-badge">Economia &amp; Preços</span>
+            <h3><a href="../como-economizar-medicamentos-uso-continuo/">Checklist prático para economizar em uso contínuo</a></h3>
+          </div>
+          <a class="post-readmore" href="../como-economizar-medicamentos-uso-continuo/">Ler artigo →</a>
+        </article>
+        <article class="post-card">
+          <div>
+            <span class="post-badge">Economia &amp; Preços</span>
+            <h3><a href="../como-comparar-preco-remedios-por-cep/">Como comparar preço de remédios por CEP</a></h3>
+          </div>
+          <a class="post-readmore" href="../como-comparar-preco-remedios-por-cep/">Ler artigo →</a>
+        </article>
+        <article class="post-card">
+          <div>
+            <span class="post-badge">PBM &amp; Descontos</span>
+            <h3><a href="../desconto-pbm-cpf-farmacia-como-funciona/">Desconto PBM por CPF nas farmácias</a></h3>
+          </div>
+          <a class="post-readmore" href="../desconto-pbm-cpf-farmacia-como-funciona/">Ler artigo →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="../../assets/icon128.png" alt="" width="24" height="24" style="border-radius:6px;">
+        <span><strong>Comprimi</strong> — Ferramenta informativa para comparação regional de medicamentos.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">Início</a>
+        <a href="../">Blog</a>
+        <a href="https://chromewebstore.google.com/detail/flaoodkmncdnjopciiahjjodpfodpelm" target="_blank" rel="noopener">Chrome Web Store</a>
+        <a href="https://vitorluizpaz.github.io/econofarma-privacy/" target="_blank" rel="noopener">Política de Privacidade</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
