@@ -1,3 +1,3 @@
-# EconoFarma — Site & Tutorial Oficial
+# Comprimi — Site e tutorial oficial
 
-Página de apresentação e hospedagem do tutorial oficial em vídeo do **EconoFarma** (`https://youtu.be/O0qq_ytrVzY`).
+Página de apresentação do **Comprimi** e do [tutorial oficial em vídeo](https://youtu.be/O0qq_ytrVzY), gravado quando a extensão se chamava EconoFarma.
