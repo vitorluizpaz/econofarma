@@ -89,9 +89,10 @@
     .promo-bar {
       background: var(--ef-tinta);
       color: var(--ef-branco);
-      font-size: 13px;
-      line-height: 1.4;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.45;
+      border-bottom: 3px solid var(--ef-verde);
     }
 
     .promo-bar[hidden] { display: none; }
@@ -101,47 +102,69 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 6px 10px;
-      padding: 9px 0;
+      gap: 10px 16px;
+      padding: 15px 0;
       text-align: center;
     }
 
     .promo-badge {
       display: inline-flex;
       align-items: center;
-      margin-right: 6px;
-      padding: 2px 7px;
+      margin-right: 10px;
+      padding: 4px 10px;
       border-radius: var(--ef-raio-selo);
       background: var(--ef-verde);
       color: var(--ef-branco);
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       vertical-align: 1px;
     }
 
     .promo-text del {
-      color: rgba(255, 255, 255, 0.62);
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 15px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    .promo-text strong,
+    .promo-text strong {
+      color: var(--ef-branco);
+      font-size: 17px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
     .promo-timer {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 3px 9px;
+      border-radius: var(--ef-raio-selo);
+      background: rgba(234, 244, 238, 0.16);
+      border: 1px solid rgba(234, 244, 238, 0.34);
       color: var(--ef-menta);
+      font-size: 15px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
     .promo-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: var(--ef-raio-campo);
+      background: var(--ef-verde);
       color: var(--ef-branco);
+      font-size: 14px;
       font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      text-decoration: none;
       white-space: nowrap;
+      transition: background-color 0.15s ease;
     }
 
-    .promo-cta:hover { color: var(--ef-menta); }
+    .promo-cta:hover { background: var(--ef-verde-hover); }
 
     /* Header (01 Logo · respiro mínimo 0,6 × símbolo) */
     .site-header {
@@ -627,19 +650,19 @@
 
     .plan-price small {
       display: block;
-      margin-top: 4px;
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--ef-legenda);
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ef-texto-2);
       letter-spacing: 0;
     }
 
     .plan-price-old {
       display: block;
       margin-bottom: 4px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 500;
-      color: var(--ef-legenda);
+      color: var(--ef-texto-2);
       letter-spacing: 0;
     }
 
@@ -929,8 +952,11 @@
 
     @media (max-width: 560px) {
       .container { width: min(1140px, calc(100% - 24px)); }
-      .promo-bar { font-size: 12px; }
-      .promo-bar-inner { padding: 8px 0; gap: 5px 8px; }
+      .promo-bar { font-size: 14px; }
+      .promo-bar-inner { padding: 12px 0; gap: 8px 10px; }
+      .promo-text strong { font-size: 15px; }
+      .promo-timer { font-size: 13.5px; padding: 2px 7px; }
+      .promo-cta { padding: 6px 12px; font-size: 13px; }
       .nav-shell { padding: 12px 0; gap: 10px; }
       .hero { padding: 36px 0 28px; }
       .hero-actions .btn { width: 100%; }
