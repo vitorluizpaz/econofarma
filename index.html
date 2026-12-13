@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://comprimi.com.br/">
   <meta property="og:site_name" content="Comprimi">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="https://i.ytimg.com/vi/O0qq_ytrVzY/maxresdefault.jpg">
+  <meta property="og:image" content="https://i.ytimg.com/vi/stC9ROJSYIU/maxresdefault.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" href="assets/icon128.png">
@@ -324,7 +324,7 @@
 
     .chapters-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -926,7 +926,7 @@
             <div class="video-aspect">
               <iframe
                 id="yt-player"
-                src="https://www.youtube.com/embed/O0qq_ytrVzY?rel=0&modestbranding=1"
+                src="https://www.youtube.com/embed/stC9ROJSYIU?rel=0&modestbranding=1"
                 title="Tutorial do Comprimi"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
@@ -943,35 +943,39 @@
             <div class="chapters-grid" id="chapters-grid">
               <button type="button" class="chap-btn is-active" data-start="0" data-label="Passo 1 · 00:00">
                 <span class="chap-time">00:00</span>
-                <span class="chap-title">1. Abrir a Chrome Web Store</span>
+                <span class="chap-title">1. Acessar comprimi.com.br</span>
               </button>
-              <button type="button" class="chap-btn" data-start="21" data-label="Passo 2 · 00:21">
-                <span class="chap-time">00:21</span>
-                <span class="chap-title">2. Acessar o link oficial</span>
+              <button type="button" class="chap-btn" data-start="17" data-label="Passo 2 · 00:17">
+                <span class="chap-time">00:17</span>
+                <span class="chap-title">2. Instalar pela Chrome Web Store</span>
               </button>
-              <button type="button" class="chap-btn" data-start="28" data-label="Passo 3 · 00:28">
-                <span class="chap-time">00:28</span>
-                <span class="chap-title">3. Instalar e fixar no Chrome</span>
+              <button type="button" class="chap-btn" data-start="30" data-label="Passo 3 · 00:30">
+                <span class="chap-time">00:30</span>
+                <span class="chap-title">3. Confirmar extensão no Chrome</span>
               </button>
-              <button type="button" class="chap-btn" data-start="48" data-label="Passo 4 · 00:48">
-                <span class="chap-time">00:48</span>
+              <button type="button" class="chap-btn" data-start="44" data-label="Passo 4 · 00:44">
+                <span class="chap-time">00:44</span>
                 <span class="chap-title">4. Criar conta gratuita</span>
               </button>
-              <button type="button" class="chap-btn" data-start="68" data-label="Passo 5 · 01:08">
-                <span class="chap-time">01:08</span>
-                <span class="chap-title">5. Configurar CEP, raio e PBM</span>
+              <button type="button" class="chap-btn" data-start="62" data-label="Passo 5 · 01:02">
+                <span class="chap-time">01:02</span>
+                <span class="chap-title">5. Entrar com e-mail e senha</span>
               </button>
-              <button type="button" class="chap-btn" data-start="96" data-label="Passo 6 · 01:36">
-                <span class="chap-time">01:36</span>
-                <span class="chap-title">6. Receita, PDF/QR e selos SUS</span>
+              <button type="button" class="chap-btn" data-start="75" data-label="Passo 6 · 01:15">
+                <span class="chap-time">01:15</span>
+                <span class="chap-title">6. Configurar CEP, raio, PBM e receita</span>
               </button>
-              <button type="button" class="chap-btn" data-start="122" data-label="Passo 7 · 02:02">
-                <span class="chap-time">02:02</span>
-                <span class="chap-title">7. Comparar todas as farmácias</span>
+              <button type="button" class="chap-btn" data-start="127" data-label="Passo 7 · 02:07">
+                <span class="chap-time">02:07</span>
+                <span class="chap-title">7. Comparar preços e exportar PDF</span>
               </button>
-              <button type="button" class="chap-btn" data-start="138" data-label="Passo 8 · 02:18">
-                <span class="chap-time">02:18</span>
-                <span class="chap-title">8. Loja única x compra combinada</span>
+              <button type="button" class="chap-btn" data-start="146" data-label="Passo 8 · 02:26">
+                <span class="chap-time">02:26</span>
+                <span class="chap-title">8. Analisar resumo e economia</span>
+              </button>
+              <button type="button" class="chap-btn" data-start="177" data-label="Passo 9 · 02:57">
+                <span class="chap-time">02:57</span>
+                <span class="chap-title">9. Seguir roteiro e checar SUS</span>
               </button>
             </div>
           </div>
@@ -1236,13 +1240,13 @@
       const aspect = player && player.parentElement;
       const labelEl = document.getElementById("active-chapter-label");
       const buttons = Array.from(document.querySelectorAll(".chap-btn"));
-      const baseEmbed = "https://www.youtube.com/embed/O0qq_ytrVzY";
+      const baseEmbed = "https://www.youtube.com/embed/stC9ROJSYIU";
       const isFileProto = window.location.protocol === "file:";
 
       if (isFileProto && aspect) {
         aspect.innerHTML = `
-          <a href="https://youtu.be/O0qq_ytrVzY" target="_blank" rel="noopener" style="display:block;position:relative;width:100%;height:100%;text-decoration:none;color:#fff;">
-            <img src="https://i.ytimg.com/vi/O0qq_ytrVzY/maxresdefault.jpg" alt="Tutorial do Comprimi" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <a href="https://youtu.be/stC9ROJSYIU" target="_blank" rel="noopener" style="display:block;position:relative;width:100%;height:100%;text-decoration:none;color:#fff;">
+            <img src="https://i.ytimg.com/vi/stC9ROJSYIU/maxresdefault.jpg" alt="Tutorial do Comprimi" style="width:100%;height:100%;object-fit:cover;display:block;">
             <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,26,20,0.28);">
               <span style="width:74px;height:52px;border-radius:12px;background:#157A4F;display:flex;align-items:center;justify-content:center;">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
@@ -1259,7 +1263,7 @@
           btn.classList.add("is-active");
           if (labelEl && label) labelEl.textContent = label;
           if (isFileProto) {
-            window.open(`https://youtu.be/O0qq_ytrVzY?t=${start}`, "_blank", "noopener");
+            window.open(`https://youtu.be/stC9ROJSYIU?t=${start}`, "_blank", "noopener");
             return;
           }
           if (player) {
