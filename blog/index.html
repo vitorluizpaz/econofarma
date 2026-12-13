@@ -14,10 +14,9 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="https://i.ytimg.com/vi/O0qq_ytrVzY/maxresdefault.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="icon" type="image/png" href="../assets/icon128.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/brand.css">
   <link rel="stylesheet" href="../assets/blog.css">
   <script type="application/ld+json">
   {
@@ -55,20 +54,25 @@
   <header class="site-header">
     <div class="container">
       <div class="nav-shell">
-        <a class="brand" href="../index.html">
-          <img src="../assets/icon128.png" alt="Logo Comprimi">
-          <span>
-            <span class="brand-name">Comprimi</span>
-            <span class="brand-sub">Comparador Regional · SUS · PBM</span>
-          </span>
+        <a class="brand" href="../index.html" aria-label="Comprimi — Início">
+          <svg class="brand-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect class="brand-symbol__square" width="24" height="24" rx="6"/>
+            <path class="brand-symbol__cross" d="M9 5h6v4h4v6h-4v4H9v-4H5V9h4z"/>
+          </svg>
+          <span class="brand-name">Comprimi</span>
         </a>
-        <nav class="nav-links" aria-label="Navegação">
-          <a href="../index.html#tutorial">Tutorial</a>
-          <a href="../index.html#recursos">Recursos</a>
-          <a href="../index.html#farmacias">Farmácias</a>
-          <a href="../index.html#planos">Planos</a>
-          <a href="./" aria-current="page">Blog</a>
-        </nav>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Navegação">
+            <a href="../index.html#tutorial">Tutorial</a>
+            <a href="../index.html#recursos">Recursos</a>
+            <a href="../index.html#farmacias">Farmácias</a>
+            <a href="../index.html#planos">Planos</a>
+            <a href="./" aria-current="page">Blog</a>
+          </nav>
+          <a class="btn btn-verde" href="https://chromewebstore.google.com/detail/flaoodkmncdnjopciiahjjodpfodpelm" target="_blank" rel="noopener">
+            Adicionar ao Chrome
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -97,7 +101,7 @@
 
     <article class="featured-post" data-category="economia">
       <div>
-        <div class="post-meta" style="color:#94a3b8;">
+        <div class="post-meta">
           <span class="post-badge">Guia principal</span>
           <time datetime="2026-12-11">11 dez 2026</time>
           <span>· 5 min de leitura</span>
@@ -106,18 +110,18 @@
         <p>
           O mesmo medicamento pode custar valores bem diferentes conforme a UF, o CEP e o estoque da filial mais próxima. Veja como funciona o cálculo entre melhor loja única e compra combinada em até 14 redes.
         </p>
-        <a class="btn btn-teal" href="como-comparar-preco-remedios-por-cep/">Ler guia completo →</a>
+        <a class="btn btn-l btn-verde" href="como-comparar-preco-remedios-por-cep/">Ler guia completo →</a>
       </div>
       <div class="featured-side">
         <div>
-          <strong style="font-size:14px;color:#5eead4;display:block;margin-bottom:8px;">O que você aprende neste guia</strong>
+          <strong class="featured-side-title">O que você aprende neste guia</strong>
           <ul>
             <li>Por que buscar sem CEP distorce o preço real da entrega ou retirada.</li>
             <li>Como o filtro de raio (1 a 25 km) evita resultados de outro município.</li>
             <li>Quando comprar tudo em 1 farmácia ou dividir os itens (compra combinada).</li>
           </ul>
         </div>
-        <a class="btn btn-ghost" href="../index.html#tutorial">Assistir ao tutorial em vídeo</a>
+        <a class="btn btn-outline" href="../index.html#tutorial">Assistir ao tutorial em vídeo</a>
       </div>
     </article>
 
@@ -182,15 +186,21 @@
         <h2>Quer testar esses guias na sua própria receita?</h2>
         <p>Instale o Comprimi no Google Chrome, informe seu CEP e compare gratuitamente sua primeira receita com até 3 itens — sem cadastrar cartão.</p>
       </div>
-      <a class="btn btn-teal" href="https://chromewebstore.google.com/detail/flaoodkmncdnjopciiahjjodpfodpelm" target="_blank" rel="noopener">Instalar no Chrome</a>
+      <a class="btn btn-l btn-verde" href="https://chromewebstore.google.com/detail/flaoodkmncdnjopciiahjjodpfodpelm" target="_blank" rel="noopener">Adicionar ao Chrome</a>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <img src="../assets/icon128.png" alt="" width="24" height="24" style="border-radius:6px;">
-        <span><strong>Comprimi</strong> — Ferramenta informativa para comparação regional de medicamentos.</span>
+      <div class="footer-note">
+        <span class="footer-brand">
+          <svg class="brand-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect class="brand-symbol__square" width="24" height="24" rx="6"/>
+            <path class="brand-symbol__cross" d="M9 5h6v4h4v6h-4v4H9v-4H5V9h4z"/>
+          </svg>
+          <span class="brand-name">Comprimi</span>
+        </span>
+        <span>Ferramenta informativa — confirme preço, estoque e regras de dispensação diretamente na farmácia ou UBS.</span>
       </div>
       <div class="footer-links">
         <a href="../index.html">Início</a>

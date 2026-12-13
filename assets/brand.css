@@ -1,0 +1,92 @@
+/*
+ * Comprimi brand tokens (Manual da marca v1.0, dezembro de 2026).
+ * Shared across the landing page, blog index, and article pages.
+ */
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/Geist-Latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Cores principais (02 Cores) */
+  --ef-verde: #157A4F;
+  --ef-verde-hover: #0F6640;
+  --ef-tinta: #0B1A14;
+  --ef-papel: #FAFAF7;
+  --ef-menta: #EAF4EE;
+  --ef-branco: #FFFFFF;
+
+  /* Neutros (02 Cores · Neutros) */
+  --ef-texto-2: #4A5550;
+  --ef-legenda: #6B756F;
+  --ef-nota: #8A938E;
+  --ef-controle: #B8BDB9;
+  --ef-borda: #DFE0DB;
+  --ef-divisor: #ECEDE9;
+  --ef-trilho: #F1F2EE;
+
+  /* Tipografia (03 Tipografia) */
+  --ef-fonte: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --ef-fonte-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Raios e elevação (04 Componentes) */
+  --ef-raio-selo: 6px;
+  --ef-raio-campo: 9px;
+  --ef-raio-botao-l: 12px;
+  --ef-raio-cartao: 16px;
+  --ef-sombra-janela: 0 8px 24px rgba(11, 26, 20, 0.12);
+}
+
+/* Header logo lockup (01 Logo): wordmark = 0.75 x symbol height */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ef-tinta);
+}
+
+.brand-symbol {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-symbol__square {
+  fill: var(--ef-verde);
+}
+
+.brand-symbol__cross {
+  fill: var(--ef-branco);
+}
+
+.brand-name {
+  font-family: var(--ef-fonte);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ef-tinta);
+}
+
+/* Footer logo lockup: 24px symbol + 18px wordmark (0.75x) */
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-brand .brand-symbol {
+  width: 24px;
+  height: 24px;
+}
+
+.footer-brand .brand-name {
+  font-size: 18px;
+}
