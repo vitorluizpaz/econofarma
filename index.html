@@ -613,72 +613,83 @@
       width: 100%;
     }
 
-    /* Resumo ilustrativo (04 Componentes · Resumo e economia: único bloco verde cheio por tela) */
-    .summary-example {
-      max-width: 880px;
-      margin: 20px auto 0;
+    /* Exemplo de comparação: números legíveis antes da captura detalhada. */
+    .example-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1000px;
+      margin: 0 auto 22px;
+    }
+
+    .example-metric {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      min-height: 108px;
+      padding: 18px 20px;
       background: var(--ef-branco);
       border: 1px solid var(--ef-borda);
       border-radius: var(--ef-raio-cartao);
-      padding: 18px 22px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 16px;
     }
 
-    .summary-example-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .summary-example-kicker {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--ef-legenda);
-    }
-
-    .summary-example-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 6px 16px;
-      font-size: 14px;
-      font-weight: 500;
+    .example-metric span {
+      font-size: 13px;
       color: var(--ef-texto-2);
     }
 
-    .summary-example-row strong {
-      font-size: 20px;
+    .example-metric strong {
+      font-size: clamp(24px, 3vw, 34px);
       font-weight: 600;
-      color: var(--ef-tinta);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
     }
 
-    .summary-savings-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
+    .example-metric.is-savings {
       background: var(--ef-verde);
+      border-color: var(--ef-verde);
       color: var(--ef-branco);
-      border-radius: var(--ef-raio-botao-l);
-      padding: 12px 18px;
-      font-variant-numeric: tabular-nums;
     }
 
-    .summary-savings-pill span {
+    .example-metric.is-savings span { color: var(--ef-menta); }
+
+    .example-figure {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .example-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--ef-borda);
+      border-radius: var(--ef-raio-cartao);
+      background: var(--ef-branco);
+      box-shadow: var(--ef-sombra-janela);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .example-scroll img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .example-scroll-hint {
+      display: none;
+      margin: 10px 0 0;
       font-size: 13px;
-      font-weight: 500;
-      color: var(--ef-menta);
+      color: var(--ef-texto-2);
     }
 
-    .summary-savings-pill strong {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ef-branco);
+    .example-figure figcaption {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ef-legenda);
     }
+
+    .example-action { text-align: center; margin-top: 24px; }
 
     /* FAQ (04 Componentes · Pergunta frequente: 17/500, +/− cinza, uma aberta por vez) */
     .faq-list {
@@ -841,7 +852,8 @@
       .nav-links { display: none; }
       .chapters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bento, .plans-grid, .blog-preview-grid { grid-template-columns: minmax(0, 1fr); }
-      .summary-example { grid-template-columns: 1fr; }
+      .example-metrics { grid-template-columns: 1fr; }
+      .example-metric { min-height: 86px; }
     }
 
     @media (max-width: 560px) {
@@ -852,6 +864,8 @@
       .chapters-grid { grid-template-columns: 1fr; }
       .theater-card { padding: 10px; }
       .chrome-status { display: none; }
+      .example-scroll img { width: 900px; max-width: none; }
+      .example-scroll-hint { display: block; }
     }
   </style>
 </head>
@@ -1037,6 +1051,42 @@
       </div>
     </section>
 
+    <section class="block" id="exemplo">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">Simulação ilustrativa</span>
+          <h2>Nesta simulação, comparar farmácias economiza R$ 500,00</h2>
+          <p>Com três medicamentos e duas caixas de cada, o comparativo mostra o valor por embalagem, o total em cada farmácia e uma compra combinada com o menor preço de cada item.</p>
+        </div>
+
+        <div class="example-metrics" aria-label="Resumo da simulação de preços">
+          <div class="example-metric">
+            <span>Na farmácia mais cara</span>
+            <strong>R$ 1.600,00</strong>
+          </div>
+          <div class="example-metric">
+            <span>Na compra combinada</span>
+            <strong>R$ 1.100,00</strong>
+          </div>
+          <div class="example-metric is-savings">
+            <span>Economia nesta simulação</span>
+            <strong>R$ 500,00 · 31%</strong>
+          </div>
+        </div>
+
+        <figure class="example-figure">
+          <div class="example-scroll" role="region" tabindex="0" aria-label="Comparativo ilustrativo; role para os lados para ver todas as farmácias">
+            <img src="assets/comparativo-ilustrativo-1280x800.png" width="1280" height="800" loading="lazy" decoding="async" alt="Comparativo ilustrativo de três medicamentos, com duas caixas de cada. A farmácia mais cara totaliza R$ 1.600,00; a compra combinada, R$ 1.100,00; diferença de R$ 500,00 ou 31%.">
+          </div>
+          <p class="example-scroll-hint">Deslize a imagem para ver todas as farmácias →</p>
+          <figcaption>Preços, descontos e indicações de programas públicos nesta imagem são fictícios. A economia compara a farmácia mais cara com a compra combinada neste exemplo; resultados reais variam conforme CEP, estoque e condições da loja. Confirme preço e disponibilidade diretamente na farmácia ou UBS.</figcaption>
+        </figure>
+        <div class="example-action">
+          <a class="btn btn-l btn-verde" href="https://chromewebstore.google.com/detail/flaoodkmncdnjopciiahjjodpfodpelm" target="_blank" rel="noopener">Comparar minha receita</a>
+        </div>
+      </div>
+    </section>
+
     <section class="block" id="planos">
       <div class="container">
         <div class="sec-head">
@@ -1083,19 +1133,6 @@
           </div>
         </div>
 
-        <div class="summary-example" aria-label="Exemplo ilustrativo do resumo de economia">
-          <div class="summary-example-meta">
-            <span class="summary-example-kicker">Exemplo ilustrativo de relatório gerado pela extensão</span>
-            <div class="summary-example-row">
-              <span>Total em 3 lojas</span>
-              <strong>R$ 103,29</strong>
-            </div>
-          </div>
-          <div class="summary-savings-pill">
-            <span>Economia</span>
-            <strong>R$ 27,69</strong>
-          </div>
-        </div>
       </div>
     </section>
 
