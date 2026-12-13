@@ -85,6 +85,64 @@
       margin-inline: auto;
     }
 
+    /* Faixa promocional superior */
+    .promo-bar {
+      background: var(--ef-tinta);
+      color: var(--ef-branco);
+      font-size: 13px;
+      line-height: 1.4;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .promo-bar[hidden] { display: none; }
+
+    .promo-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+      padding: 9px 0;
+      text-align: center;
+    }
+
+    .promo-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 6px;
+      padding: 2px 7px;
+      border-radius: var(--ef-raio-selo);
+      background: var(--ef-verde);
+      color: var(--ef-branco);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      vertical-align: 1px;
+    }
+
+    .promo-text del {
+      color: rgba(255, 255, 255, 0.62);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .promo-text strong,
+    .promo-timer {
+      color: var(--ef-menta);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .promo-cta {
+      color: var(--ef-branco);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .promo-cta:hover { color: var(--ef-menta); }
+
     /* Header (01 Logo · respiro mínimo 0,6 × símbolo) */
     .site-header {
       position: sticky;
@@ -576,6 +634,19 @@
       letter-spacing: 0;
     }
 
+    .plan-price-old {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ef-legenda);
+      letter-spacing: 0;
+    }
+
+    .plan-price-old del {
+      text-decoration: line-through;
+    }
+
     .plan-list {
       list-style: none;
       padding: 0;
@@ -858,6 +929,8 @@
 
     @media (max-width: 560px) {
       .container { width: min(1140px, calc(100% - 24px)); }
+      .promo-bar { font-size: 12px; }
+      .promo-bar-inner { padding: 8px 0; gap: 5px 8px; }
       .nav-shell { padding: 12px 0; gap: 10px; }
       .hero { padding: 36px 0 28px; }
       .hero-actions .btn { width: 100%; }
@@ -870,6 +943,16 @@
   </style>
 </head>
 <body>
+  <div class="promo-bar" id="promo-bar" data-offer-ends="2026-12-14T11:59:00-03:00">
+    <div class="container">
+      <div class="promo-bar-inner">
+        <span class="promo-text">
+          <span class="promo-badge">50% OFF</span>Oferta temporária: Acesso Vitalício de <del>R$ 60,00</del> por <strong>R$ 30,00</strong> · Acaba em <span class="promo-timer" data-promo-countdown>23:59:59</span>
+        </span>
+        <a class="promo-cta" href="#planos">Ver oferta</a>
+      </div>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container">
       <div class="nav-shell">
@@ -1120,9 +1203,13 @@
 
           <div class="plan-card is-featured">
             <div>
-              <span class="plan-tag">Pagamento único via Mercado Pago</span>
+              <span class="plan-tag">Pagamento único via Mercado Pago · 50% OFF</span>
               <h3 class="plan-title">Acesso Vitalício</h3>
-              <div class="plan-price">R$ 30,00 <small>sem mensalidade</small></div>
+              <div class="plan-price">
+                <span class="plan-price-old">De <del>R$ 60,00</del> por</span>
+                R$ 30,00
+                <small>sem mensalidade · oferta termina em <span data-promo-countdown>24:00:00</span></small>
+              </div>
               <ul class="plan-list">
                 <li>Comparações ilimitadas, sem limite mensal</li>
                 <li>Sem limite de medicamentos por receita</li>
@@ -1130,7 +1217,7 @@
                 <li>Busca por CEP em até 14 redes, com filtro por raio</li>
                 <li>Leitura local de receitas completas em PDF e QR Code</li>
                 <li>Relatório comparativo com exportação HTML e PDF</li>
-                <li>Pagamento único de R$ 30,00 via Pix ou cartão</li>
+                <li>Pagamento único promocional de R$ 30,00 via Pix ou cartão</li>
               </ul>
             </div>
             <a class="btn btn-l btn-verde" href="https://chromewebstore.google.com/detail/flaoodkmncdnjopciiahjjodpfodpelm" target="_blank" rel="noopener">Instalar e desbloquear</a>
@@ -1272,6 +1359,33 @@
           }
         });
       });
+
+      const promoBar = document.getElementById("promo-bar");
+      const countdownEls = Array.from(document.querySelectorAll("[data-promo-countdown]"));
+      const offerEndsRaw = promoBar && promoBar.dataset.offerEnds;
+      const offerEndsMs = offerEndsRaw ? Date.parse(offerEndsRaw) : NaN;
+      if (Number.isFinite(offerEndsMs) && countdownEls.length > 0) {
+        const pad = (n) => String(n).padStart(2, "0");
+        const updateCountdown = () => {
+          const diffSec = Math.max(0, Math.floor((offerEndsMs - Date.now()) / 1000));
+          if (diffSec === 0) {
+            if (promoBar) promoBar.hidden = true;
+            countdownEls.forEach((el) => { el.textContent = "00:00:00"; });
+            return false;
+          }
+          const h = Math.floor(diffSec / 3600);
+          const m = Math.floor((diffSec % 3600) / 60);
+          const s = diffSec % 60;
+          const text = `${pad(h)}:${pad(m)}:${pad(s)}`;
+          countdownEls.forEach((el) => { el.textContent = text; });
+          return true;
+        };
+        if (updateCountdown()) {
+          const timer = setInterval(() => {
+            if (!updateCountdown()) clearInterval(timer);
+          }, 1000);
+        }
+      }
     })();
   </script>
 </body>
